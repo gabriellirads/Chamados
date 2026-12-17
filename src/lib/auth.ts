@@ -2,7 +2,10 @@ import { roles } from "./options";
 import { PrismaClient } from "@prisma/client";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+
+
 const cache = globalThis as typeof globalThis & { prisma?: PrismaClient };
+
 export const db = cache.prisma ?? new PrismaClient();
 if (process.env.NODE_ENV !== "production") cache.prisma = db;
 export const auth = betterAuth({
@@ -13,6 +16,7 @@ export const auth = betterAuth({
       role: { type: "string", input: false, required: false },
     },
   },
+
   databaseHooks: {
     user: {
       create: {
@@ -23,6 +27,7 @@ export const auth = betterAuth({
         },
       },
     },
+
     session: {
       create: {
         before: async (session) => {
@@ -32,6 +37,8 @@ export const auth = betterAuth({
           if (!user || user.blocked) return false;
         },
       },
+      
     },
+
   },
 });
